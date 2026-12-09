@@ -20,10 +20,13 @@ jobs:
           gradle-version: 4.10.3
           arguments: build --no-daemon
           cache-disabled: true
-        continue-on-error: true
 
       - name: Dump API names
+        if: failure()
         run: |
+          J2=$(find ~/.gradle -name '*mapped_official_1.16.1*.jar' | grep -v sources | head -1)
+          javap -cp "$J2" 'net.minecraft.server.IDynamicRegistries' | grep -E 'static|Impl'
+          javap -cp "$J2" 'net.minecraft.server.IDynamicRegistries$Impl' | grep -E 'static|Impl'
           J=$(find ~/.gradle -name '*mapped_official_1.16.1*.jar' | grep -v sources | head -1)
           echo "JAR=$J"
           unzip -l "$J" | grep -E 'DynamicRegistr|DatapackCodec|DimensionGeneratorSettings|WorldSettings|IDynamic|Registry\\$|DimensionSettings\\.class' | awk '{print $4}'

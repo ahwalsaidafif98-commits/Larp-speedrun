@@ -7,10 +7,9 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.GameType;
 import net.minecraft.world.WorldSettings;
-import net.minecraft.util.registry.DynamicRegistries;
-import net.minecraft.util.registry.Registry;
+import net.minecraft.server.IDynamicRegistries;
 import net.minecraft.world.gen.settings.DimensionGeneratorSettings;
-import net.minecraft.resources.DatapackCodec;
+import net.minecraft.util.datafix.codec.DatapackCodec;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -32,13 +31,10 @@ public final class WorldLauncher {
 
         RaceManager.arm(seed);
 
-        DynamicRegistries.Impl registries = DynamicRegistries.builtin();
+        IDynamicRegistries.Impl registries = IDynamicRegistries.builtin();
         WorldSettings settings = new WorldSettings(name, GameType.SURVIVAL, false,
                 Difficulty.NORMAL, false, new GameRules(), DatapackCodec.DEFAULT);
-        DimensionGeneratorSettings gen = DimensionGeneratorSettings.makeDefault(
-                registries.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY),
-                registries.registryOrThrow(Registry.BIOME_REGISTRY),
-                registries.registryOrThrow(Registry.NOISE_GENERATOR_SETTINGS_REGISTRY))
+        DimensionGeneratorSettings gen = DimensionGeneratorSettings.makeDefault()
                 .withSeed(false, OptionalLong.of(seed));
 
         mc.createLevel(name, settings, registries, gen);
