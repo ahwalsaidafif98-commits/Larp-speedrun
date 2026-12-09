@@ -8,6 +8,10 @@ Mod client untuk Minecraft Java 1.16.1 (Forge 32.0.108).
 - **Lawan bot** di seed/dunia yang sama: bot punya jadwal tahap (batu, besi, Nether, blaze rod,
   stronghold, End, naga). Tingkat: Mudah / Sedang / Susah. HUD menampilkan waktu dan progres.
 - **Tata Cara Speedrun**: panduan beberapa halaman di dalam game.
+- **Keybind bantuan** (bisa diubah di Controls, kategori mclarp): `N` night vision, `X` ESP/X-Ray,
+  `Z` ganti mode ESP (sesuai tahap / semua target). ESP menggambar kotak tembus dinding di sekitar
+  (radius 20 blok) untuk target tahap yang sedang dikejar, mis. tahap lebur besi -> bijih besi.
+  Memakai bantuan saat balapan menandai hasil sebagai cheat.
 
 ## Catatan jujur
 - Bot adalah *simulasi balapan* berbasis jadwal waktu, bukan karakter yang berjalan di dunia.

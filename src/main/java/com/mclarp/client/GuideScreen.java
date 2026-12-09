@@ -50,6 +50,13 @@ public class GuideScreen extends Screen {
             "- Tahap: batu, besi, Nether, blaze rod, stronghold, End, naga.",
             "- Menang bila kamu membunuh naga sebelum bot.",
             "- Ubah tingkat bot (Mudah/Sedang/Susah) di menu mclarp."
+        },
+        {
+            "7. Bantuan: Night Vision & ESP",
+            "- N = night vision, X = ESP/X-Ray (kotak tembus dinding).",
+            "- Z = ganti mode ESP: sesuai tahap (mis. tahap besi -> bijih",
+            "  besi, batu bara) atau semua target. Tombol bisa diubah di Controls.",
+            "- Memakai bantuan saat balapan menandai hasil sebagai cheat."
         }
     };
 

@@ -45,6 +45,18 @@ public class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         boolean inWorld = mc.level != null && mc.player != null;
         RaceManager.clientTick(inWorld, mc.isPaused());
+        if (inWorld && mc.screen == null) {
+            while (KeyBinds.NIGHT_VISION.consumeClick()) {
+                CheatManager.toggleNightVision();
+            }
+            while (KeyBinds.ESP.consumeClick()) {
+                CheatManager.toggleEsp();
+            }
+            while (KeyBinds.ESP_MODE.consumeClick()) {
+                CheatManager.toggleMode();
+            }
+        }
+        CheatManager.tick();
         if (inWorld) {
             for (String m : RaceManager.drainMessages()) {
                 mc.player.sendMessage(new StringTextComponent(m), Util.NIL_UUID);
@@ -58,12 +70,17 @@ public class ClientEvents {
         if (event.getType() != RenderGameOverlayEvent.ElementType.ALL) {
             return;
         }
+        Minecraft mc = Minecraft.getInstance();
+        MatrixStack ms = event.getMatrixStack();
+        if (CheatManager.isEsp() || CheatManager.isNightVision()) {
+            String info = "CHEAT:" + (CheatManager.isNightVision() ? " NV" : "")
+                    + (CheatManager.isEsp() ? " ESP(" + CheatManager.modeText() + ")" : "");
+            mc.font.drawShadow(ms, info, 4, 44, 0xFF5555);
+        }
         RaceManager.State st = RaceManager.getState();
         if (st != RaceManager.State.RUNNING && st != RaceManager.State.FINISHED) {
             return;
         }
-        Minecraft mc = Minecraft.getInstance();
-        MatrixStack ms = event.getMatrixStack();
         int total = RaceManager.total();
         int x = 4;
         int y = 4;

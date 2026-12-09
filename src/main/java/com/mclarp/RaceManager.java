@@ -60,6 +60,7 @@ public final class RaceManager {
     private static long seed;
     private static long ticks;
     private static String result = "";
+    private static boolean cheated = false;
 
     private static final boolean[] playerDone = new boolean[M.length];
     private static final long[] playerTime = new long[M.length];
@@ -94,6 +95,7 @@ public final class RaceManager {
         state = State.IDLE;
         ticks = 0;
         result = "";
+        cheated = false;
         messages.clear();
         for (int i = 0; i < M.length; i++) {
             playerDone[i] = false;
@@ -161,8 +163,9 @@ public final class RaceManager {
                 messages.add("[Kamu] " + M[i].label + " (" + format(sec) + ")");
                 if (i == M.length - 1) {
                     state = State.FINISHED;
-                    result = "Kamu menang di " + format(sec);
-                    messages.add("[mclarp] Selamat! Kamu mengalahkan bot dengan waktu " + format(sec) + ".");
+                    result = "Kamu menang di " + format(sec) + (cheated ? " (pakai cheat)" : "");
+                    messages.add("[mclarp] Selamat! Kamu mengalahkan bot dengan waktu " + format(sec)
+                            + (cheated ? " (pakai night vision/ESP)." : "."));
                 }
             }
         }
@@ -197,6 +200,31 @@ public final class RaceManager {
             }
         }
         return "Selesai";
+    }
+
+    /** Tahap yang sedang dikejar pemain, atau null bila balapan tidak berjalan / sudah selesai. */
+    public static synchronized Milestone nextMilestone() {
+        if (state != State.RUNNING) {
+            return null;
+        }
+        for (int i = 0; i < M.length; i++) {
+            if (!playerDone[i]) {
+                return M[i];
+            }
+        }
+        return null;
+    }
+
+    /** Menandai bahwa pemain memakai bantuan (night vision / ESP) selama balapan. */
+    public static synchronized void markCheat() {
+        if (state == State.RUNNING && !cheated) {
+            cheated = true;
+            messages.add("[mclarp] Bantuan (night vision/ESP) dipakai. Hasil balapan ditandai cheat.");
+        }
+    }
+
+    public static synchronized boolean isCheated() {
+        return cheated;
     }
 
     public static synchronized String getResult() {
