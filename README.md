@@ -3,7 +3,8 @@
 Mod client untuk Minecraft Java 1.16.1 (Forge 32.0.108).
 
 ## Fitur
-- Tombol **mclarp** di menu utama.
+- Tombol **mclarp** di menu utama, plus judul **LARPRUN** (gradasi kuning-hijau) di tengah menu
+  utama dan di layar pilihan speedrun.
 - **Mulai Speedrun**: membuat dunia baru (`mclarp-<tanggal>`) dengan seed dari `Seeds.java`.
 - **Lawan bot** di seed/dunia yang sama: bot punya jadwal tahap (batu, besi, Nether, blaze rod,
   stronghold, End, naga). Tingkat: Mudah / Sedang / Susah. HUD menampilkan waktu dan progres.

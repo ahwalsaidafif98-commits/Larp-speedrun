@@ -36,6 +36,18 @@ public class ClientEvents {
                 b -> Minecraft.getInstance().setScreen(new MclarpScreen(gui))));
     }
 
+    /** Judul LARPRUN (kuning-hijau) di tengah menu utama, di atas deretan tombol. */
+    @SubscribeEvent
+    public static void onDrawScreen(GuiScreenEvent.DrawScreenEvent.Post event) {
+        if (!(event.getGui() instanceof MainMenuScreen)) {
+            return;
+        }
+        Screen gui = event.getGui();
+        float y = gui.height / 4.0F + 48 - 22;
+        TitleRenderer.draw(event.getMatrixStack(), Minecraft.getInstance().font, TitleRenderer.TITLE,
+                gui.width / 2.0F, y, 2.0F);
+    }
+
     /** Update balapan + tampilkan pesan bot/pemain di chat. */
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {

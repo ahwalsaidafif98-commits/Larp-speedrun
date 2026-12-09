@@ -46,9 +46,10 @@ public class MclarpScreen extends Screen {
     @Override
     public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
         this.renderBackground(ms);
-        drawCenteredString(ms, this.font, "mclarp - Speedrun vs Bot", this.width / 2, 20, 0xFFFFFF);
+        TitleRenderer.draw(ms, this.font, TitleRenderer.TITLE, this.width / 2.0F, 12.0F, 3.0F);
+        drawCenteredString(ms, this.font, "Speedrun vs Bot", this.width / 2, 42, 0xFFFFFF);
         drawCenteredString(ms, this.font, "Seed kandidat tersedia: " + Seeds.SEEDS.length
-                + " (edit Seeds.java)", this.width / 2, 34, 0xAAAAAA);
+                + " (edit Seeds.java)", this.width / 2, 54, 0xAAAAAA);
         super.render(ms, mouseX, mouseY, partialTicks);
     }
 
