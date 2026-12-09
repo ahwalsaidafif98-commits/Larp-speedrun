@@ -11,6 +11,6 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(KeyBinds::register);
+        KeyBinds.register();
     }
 }
