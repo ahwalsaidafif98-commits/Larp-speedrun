@@ -20,8 +20,19 @@ jobs:
           gradle-version: 4.10.3
           arguments: build --no-daemon
           cache-disabled: true
+        continue-on-error: true
 
+      - name: Dump API names
+        run: |
+          J=$(find ~/.gradle -name '*mapped_official_1.16.1*.jar' | grep -v sources | head -1)
+          echo "JAR=$J"
+          unzip -l "$J" | grep -E 'DynamicRegistr|DatapackCodec|DimensionGeneratorSettings|WorldSettings|IDynamic|Registry\\$|DimensionSettings\\.class' | awk '{print $4}'
+          javap -cp "$J" net.minecraft.client.Minecraft | grep -iE 'createWorld|createLevel|func_238192|WorldSettings'
+          javap -cp "$J" net.minecraft.world.gen.settings.DimensionGeneratorSettings | grep -iE 'static|withSeed|seed'
+          javap -cp "$J" net.minecraft.world.WorldSettings | grep -E 'WorldSettings\('
       - uses: actions/upload-artifact@v4
         with:
           name: mclarp-jar
           path: build/libs/*.jar
+
+  # diagnostic step appended below
