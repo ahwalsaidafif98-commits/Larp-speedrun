@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[32,)"
+license="MIT"
+
+[[mods]]
+modId="mclarp"
+version="${file.jarVersion}"
+displayName="mclarp"
+description='''
+Tombol mclarp di menu utama: buat dunia speedrun dengan seed pilihan,
+balapan melawan bot (seed sama), dan panduan tata cara speedrun.
+'''
+
+[[dependencies.mclarp]]
+    modId="forge"
+    mandatory=true
+    versionRange="[32,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mclarp]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.1]"
+    ordering="NONE"
+    side="BOTH"
