@@ -6,6 +6,7 @@ license="MIT"
 modId="mclarp"
 version="${file.jarVersion}"
 displayName="mclarp"
+logoFile="logo.png"
 description='''
 Tombol mclarp di menu utama: buat dunia speedrun dengan seed pilihan,
 balapan melawan bot (seed sama), dan panduan tata cara speedrun.

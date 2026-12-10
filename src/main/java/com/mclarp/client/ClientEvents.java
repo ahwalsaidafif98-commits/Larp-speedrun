@@ -5,9 +5,11 @@ import com.mclarp.RaceManager;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.MainMenuScreen;
+import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.util.MovementInput;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.StringTextComponent;
@@ -25,6 +27,12 @@ import java.util.Map;
 public class ClientEvents {
 
     private static boolean resultShown = false;
+    private static final ResourceLocation ICON = new ResourceLocation(Mclarp.MODID, "textures/gui/icon.png");
+
+    private static int buttonY(Screen gui) {
+        int y = gui.height / 4 + 48 + 108;
+        return y > gui.height - 24 ? gui.height - 24 : y;
+    }
 
     /** Tombol "mclarp" di menu utama. */
     @SubscribeEvent
@@ -33,10 +41,7 @@ public class ClientEvents {
             return;
         }
         final Screen gui = event.getGui();
-        int y = gui.height / 4 + 48 + 108;
-        if (y > gui.height - 24) {
-            y = gui.height - 24;
-        }
+        int y = buttonY(gui);
         event.addWidget(new Button(gui.width / 2 - 100, y, 200, 20,
                 new StringTextComponent("mclarp"),
                 b -> Minecraft.getInstance().setScreen(new MclarpScreen(gui))));
@@ -52,6 +57,10 @@ public class ClientEvents {
         float y = gui.height / 4.0F + 48 - 22;
         TitleRenderer.draw(event.getMatrixStack(), Minecraft.getInstance().font, TitleRenderer.TITLE,
                 gui.width / 2.0F, y, 2.0F);
+
+        // ikon mclarp di sebelah kiri tombol mclarp
+        Minecraft.getInstance().getTextureManager().bind(ICON);
+        AbstractGui.blit(event.getMatrixStack(), gui.width / 2 - 100 - 24, buttonY(gui), 0.0F, 0.0F, 20, 20, 20, 20);
     }
 
     /** Pemain tidak bisa bergerak selama hitung mundur (seperti MCSR). */
