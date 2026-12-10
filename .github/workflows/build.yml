@@ -28,14 +28,10 @@ jobs:
         if: always()
         run: |
           J=$(find ~/.gradle -name '*mapped_official_1.16.1*.jar' | grep -v sources | head -1)
-          echo "JAR=$J"
-          for c in net.minecraft.world.biome.provider.OverworldBiomeProvider net.minecraft.world.gen.feature.structure.Structure net.minecraft.world.gen.settings.DimensionStructuresSettings net.minecraft.world.gen.settings.StructureSeparationSettings net.minecraft.world.biome.provider.BiomeProvider net.minecraft.world.biome.BiomeGenerationSettings; do
+          for c in net.minecraft.world.biome.Biome net.minecraft.world.biome.BiomeGenerationSettings 'net.minecraft.world.biome.Biome$Category' net.minecraft.util.SharedSeedRandom net.minecraft.world.biome.provider.BiomeProvider net.minecraft.world.biome.provider.OverworldBiomeProvider net.minecraft.world.IWorldReader net.minecraft.world.IBiomeReader net.minecraft.world.storage.IWorldInfo net.minecraft.util.math.ChunkPos net.minecraft.entity.player.PlayerEntity; do
             echo "=== $c"
-            javap -cp "$J" "$c" | grep -E 'OverworldBiomeProvider\(|getPotentialFeatureChunk|DEFAULTS|isValidStart|getNoiseBiome|getBiome\(|spacing|separation|salt|RUINED_PORTAL|VILLAGE|SHIPWRECK|PILLAGER|DESERT_PYRAMID|STRONGHOLD|OCEAN_RUIN|SWAMP|BASTION|getGenerationSettings|SharedSeedRandom'
+            javap -cp "$J" "$c" 2>&1 | grep -E 'getGenerationSettings|isValidStart|getBiomeCategory|getBiomeCategory|getCategory|OCEAN|RIVER|setLargeFeatureWithSalt|setBaseChunkSeed|getNoiseBiome|getBiome\(|getSpawnPos|sendMessage|getWorldPosition|getMiddleBlock|getXStart|getZStart|getBlockPos|findSpawn|getBiomesWithin|getPlayerSpawn|getSharedSpawnPos' || true
           done
-          javap -cp "$J" net.minecraft.world.biome.Biome | grep -E 'getGenerationSettings|getBiomeCategory|getCategory'
-          javap -cp "$J" net.minecraft.world.biome.Biome\$Category | grep -E 'OCEAN|RIVER'
-          javap -cp "$J" net.minecraft.util.SharedSeedRandom | grep -E 'SharedSeedRandom|setLargeFeatureWithSalt|setBaseChunkSeed'
       - uses: actions/upload-artifact@v4
         with:
           name: mclarp-jar
