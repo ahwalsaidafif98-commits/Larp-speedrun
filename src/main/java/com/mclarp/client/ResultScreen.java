@@ -10,13 +10,11 @@ import net.minecraft.util.text.StringTextComponent;
 public class ResultScreen extends Screen {
     private final int eloDelta;
     private final int elo;
-    private final boolean cheated;
 
-    public ResultScreen(int eloDelta, int elo, boolean cheated) {
+    public ResultScreen(int eloDelta, int elo) {
         super(new StringTextComponent("Hasil"));
         this.eloDelta = eloDelta;
         this.elo = elo;
-        this.cheated = cheated;
     }
 
     @Override
@@ -50,13 +48,8 @@ public class ResultScreen extends Screen {
         }
 
         y += 8;
-        String eloText;
-        if (cheated) {
-            eloText = "Elo tidak berubah (memakai night vision/ESP): " + elo;
-        } else {
-            eloText = "Elo: " + elo + "  (" + (eloDelta >= 0 ? "+" : "") + eloDelta + ")";
-        }
-        drawCenteredString(ms, this.font, eloText, cx, y, cheated ? 0xFFAA00 : 0xFFFF55);
+        String eloText = "Elo: " + elo + "  (" + (eloDelta >= 0 ? "+" : "") + eloDelta + ")";
+        drawCenteredString(ms, this.font, eloText, cx, y, 0xFFFF55);
         super.render(ms, mouseX, mouseY, partialTicks);
     }
 

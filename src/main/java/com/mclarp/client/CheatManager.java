@@ -59,7 +59,6 @@ public final class CheatManager {
         if (nightVision) {
             savedGamma = mc.options.gamma;
             mc.options.gamma = 15.0D;
-            RaceManager.markCheat();
         } else {
             mc.options.gamma = savedGamma;
         }
@@ -70,7 +69,6 @@ public final class CheatManager {
         esp = !esp;
         tickCounter = SCAN_INTERVAL;
         if (esp) {
-            RaceManager.markCheat();
         } else {
             blockHits = Collections.emptyList();
         }

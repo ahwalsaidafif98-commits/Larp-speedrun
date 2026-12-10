@@ -17,8 +17,7 @@ Mod client untuk Minecraft Java 1.16.1 (Forge 32.0.108).
 - **Layar hasil**: menang/kalah, tabel split kamu vs bot, dan **Elo lokal** (mclarp_elo.txt).
 - **Tata Cara Speedrun**: panduan beberapa halaman di dalam game.
 - **Keybind bantuan** (bisa diubah di Controls, kategori mclarp): `N` night vision, `X` ESP/X-Ray,
-  `Z` ganti mode ESP (sesuai tahap / semua target). Memakai bantuan saat balapan menandai hasil
-  sebagai cheat dan Elo tidak berubah.
+  `Z` ganti mode ESP (sesuai tahap / semua target). Tidak ada tanda cheat; hasil dan Elo tetap dihitung.
 
 ## Catatan jujur
 - Bot adalah *simulasi balapan* berbasis jadwal waktu, bukan karakter yang berjalan di dunia.

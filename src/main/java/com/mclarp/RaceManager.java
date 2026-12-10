@@ -66,7 +66,6 @@ public final class RaceManager {
     private static long ticks;
     private static int countdownTicks;
     private static String result = "";
-    private static boolean cheated = false;
     private static boolean playerWon = false;
 
     private static final boolean[] playerDone = new boolean[M.length];
@@ -103,7 +102,6 @@ public final class RaceManager {
         ticks = 0;
         countdownTicks = 0;
         result = "";
-        cheated = false;
         playerWon = false;
         messages.clear();
         for (int i = 0; i < M.length; i++) {
@@ -193,9 +191,8 @@ public final class RaceManager {
                 if (i == M.length - 1) {
                     state = State.FINISHED;
                     playerWon = true;
-                    result = "Kamu menang di " + format(sec) + (cheated ? " (pakai bantuan)" : "");
-                    messages.add("[mclarp] Selamat! Kamu mengalahkan bot dengan waktu " + format(sec)
-                            + (cheated ? " (pakai night vision/ESP)." : "."));
+                    result = "Kamu menang di " + format(sec);
+                    messages.add("[mclarp] Selamat! Kamu mengalahkan bot dengan waktu " + format(sec) + ".");
                 }
             }
         }
@@ -215,14 +212,6 @@ public final class RaceManager {
             return diff < 0 ? "  (bot lebih cepat " + s + ")" : "  (kamu lebih cepat " + s + ")";
         }
         return diff < 0 ? "  (lebih cepat " + s + " dari bot)" : "  (lebih lambat " + s + " dari bot)";
-    }
-
-    /** Menandai bahwa pemain memakai bantuan (night vision / ESP) selama balapan. */
-    public static synchronized void markCheat() {
-        if ((state == State.RUNNING || state == State.COUNTDOWN) && !cheated) {
-            cheated = true;
-            messages.add("[mclarp] Bantuan (night vision/ESP) dipakai. Hasil balapan ditandai cheat.");
-        }
     }
 
     // ---------- baca status (untuk HUD / layar) ----------
@@ -280,10 +269,6 @@ public final class RaceManager {
 
     public static synchronized boolean isDone(Milestone m) {
         return playerDone[m.ordinal()];
-    }
-
-    public static synchronized boolean isCheated() {
-        return cheated;
     }
 
     public static synchronized boolean didPlayerWin() {

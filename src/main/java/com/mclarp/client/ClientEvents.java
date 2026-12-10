@@ -97,9 +97,8 @@ public class ClientEvents {
         if (RaceManager.getState() == RaceManager.State.FINISHED) {
             if (!resultShown) {
                 resultShown = true;
-                boolean cheated = RaceManager.isCheated();
-                int delta = cheated ? 0 : EloStore.apply(RaceManager.didPlayerWin(), RaceManager.getDifficulty());
-                mc.setScreen(new ResultScreen(delta, EloStore.get(), cheated));
+                int delta = EloStore.apply(RaceManager.didPlayerWin(), RaceManager.getDifficulty());
+                mc.setScreen(new ResultScreen(delta, EloStore.get()));
             }
         } else {
             resultShown = false;
@@ -116,12 +115,6 @@ public class ClientEvents {
         MatrixStack ms = event.getMatrixStack();
         int sw = mc.getWindow().getGuiScaledWidth();
         int sh = mc.getWindow().getGuiScaledHeight();
-
-        if (CheatManager.isEsp() || CheatManager.isNightVision()) {
-            String info = "CHEAT:" + (CheatManager.isNightVision() ? " NV" : "")
-                    + (CheatManager.isEsp() ? " ESP(" + CheatManager.modeText() + ")" : "");
-            mc.font.drawShadow(ms, info, 4, 44, 0xFF5555);
-        }
 
         RaceManager.State st = RaceManager.getState();
 
