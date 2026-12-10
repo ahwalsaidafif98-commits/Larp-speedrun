@@ -46,8 +46,8 @@ public class GuideScreen extends Screen {
         },
         {
             "6. Melawan Bot di mclarp",
-            "- Timer mulai saat kamu masuk dunia. Bot punya jadwal tahap.",
-            "- Tahap: batu, besi, Nether, blaze rod, stronghold, End, naga.",
+            "- Hitung mundur 5 detik, lalu timer jalan. Penunjuk struktur ada di HUD.",
+            "- Tahap: besi, Nether, Bastion, Fortress, blaze rod, stronghold, End, naga.",
             "- Menang bila kamu membunuh naga sebelum bot.",
             "- Ubah tingkat bot (Mudah/Sedang/Susah) di menu mclarp."
         },

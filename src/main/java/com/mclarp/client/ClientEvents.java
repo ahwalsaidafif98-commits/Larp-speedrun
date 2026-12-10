@@ -2,23 +2,29 @@ package com.mclarp.client;
 
 import com.mclarp.Mclarp;
 import com.mclarp.RaceManager;
+import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.button.Button;
+import net.minecraft.util.MovementInput;
 import net.minecraft.util.Util;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraftforge.client.event.InputUpdateEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.api.distmarker.Dist;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
+import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = Mclarp.MODID, value = Dist.CLIENT)
 public class ClientEvents {
+
+    private static boolean resultShown = false;
 
     /** Tombol "mclarp" di menu utama. */
     @SubscribeEvent
@@ -48,7 +54,19 @@ public class ClientEvents {
                 gui.width / 2.0F, y, 2.0F);
     }
 
-    /** Update balapan + tampilkan pesan bot/pemain di chat. */
+    /** Pemain tidak bisa bergerak selama hitung mundur (seperti MCSR). */
+    @SubscribeEvent
+    public static void onInput(InputUpdateEvent event) {
+        if (RaceManager.getState() == RaceManager.State.COUNTDOWN) {
+            MovementInput in = event.getMovementInput();
+            in.forwardImpulse = 0.0F;
+            in.leftImpulse = 0.0F;
+            in.jumping = false;
+            in.shiftKeyDown = false;
+        }
+    }
+
+    /** Update balapan, keybind, penunjuk struktur, pesan di chat, layar hasil. */
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
@@ -69,14 +87,26 @@ public class ClientEvents {
             }
         }
         CheatManager.tick();
+        StructurePointer.tick(mc);
         if (inWorld) {
             for (String m : RaceManager.drainMessages()) {
                 mc.player.sendMessage(new StringTextComponent(m), Util.NIL_UUID);
             }
         }
+
+        if (RaceManager.getState() == RaceManager.State.FINISHED) {
+            if (!resultShown) {
+                resultShown = true;
+                boolean cheated = RaceManager.isCheated();
+                int delta = cheated ? 0 : EloStore.apply(RaceManager.didPlayerWin(), RaceManager.getDifficulty());
+                mc.setScreen(new ResultScreen(delta, EloStore.get(), cheated));
+            }
+        } else {
+            resultShown = false;
+        }
     }
 
-    /** HUD kecil: waktu, progres kamu vs bot. */
+    /** HUD: hitung mundur, timer, progres kamu vs bot, penunjuk struktur. */
     @SubscribeEvent
     public static void onRenderOverlay(RenderGameOverlayEvent.Post event) {
         if (event.getType() != RenderGameOverlayEvent.ElementType.ALL) {
@@ -84,25 +114,46 @@ public class ClientEvents {
         }
         Minecraft mc = Minecraft.getInstance();
         MatrixStack ms = event.getMatrixStack();
+        int sw = mc.getWindow().getGuiScaledWidth();
+        int sh = mc.getWindow().getGuiScaledHeight();
+
         if (CheatManager.isEsp() || CheatManager.isNightVision()) {
             String info = "CHEAT:" + (CheatManager.isNightVision() ? " NV" : "")
                     + (CheatManager.isEsp() ? " ESP(" + CheatManager.modeText() + ")" : "");
             mc.font.drawShadow(ms, info, 4, 44, 0xFF5555);
         }
+
         RaceManager.State st = RaceManager.getState();
-        if (st != RaceManager.State.RUNNING && st != RaceManager.State.FINISHED) {
+
+        if (st == RaceManager.State.COUNTDOWN) {
+            String c = String.valueOf(RaceManager.getCountdown());
+            TitleRenderer.draw(ms, mc.font, c, sw / 2.0F, sh / 3.0F, 5.0F);
+        }
+
+        if (st != RaceManager.State.RUNNING && st != RaceManager.State.FINISHED
+                && st != RaceManager.State.COUNTDOWN) {
             return;
         }
+
         int total = RaceManager.total();
         int x = 4;
         int y = 4;
-        mc.font.drawShadow(ms, "mclarp  " + RaceManager.format(RaceManager.getSeconds()), x, y, 0xFFFFFF);
+        mc.font.drawShadow(ms, "LARPRUN  " + RaceManager.format(RaceManager.getSeconds()), x, y, 0xFFFFFF);
         mc.font.drawShadow(ms, "Kamu: " + RaceManager.playerCount() + "/" + total
                 + "   Bot: " + RaceManager.botCount() + "/" + total, x, y + 10, 0xFFFF55);
         if (st == RaceManager.State.FINISHED) {
             mc.font.drawShadow(ms, RaceManager.getResult(), x, y + 20, 0x55FF55);
         } else {
             mc.font.drawShadow(ms, "Target: " + RaceManager.nextTarget(), x, y + 20, 0xAAAAAA);
+        }
+
+        if (RaceManager.isActive() && mc.player != null) {
+            int py = 58;
+            for (Map.Entry<String, BlockPos> e : StructurePointer.getTargets().entrySet()) {
+                mc.font.drawShadow(ms, StructurePointer.describe(mc, e.getKey(), e.getValue()),
+                        x, py, 0x55FFFF);
+                py += 10;
+            }
         }
     }
 }

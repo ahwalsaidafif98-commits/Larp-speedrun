@@ -61,16 +61,18 @@ public enum EspTarget {
             return values();
         }
         switch (m) {
-            case STONE:
-                return new EspTarget[] { COAL, GRAVEL };
             case IRON:
-                return new EspTarget[] { IRON, COAL };
+                return new EspTarget[] { IRON, COAL, GRAVEL };
             case NETHER:
                 return new EspTarget[] { OBSIDIAN, GRAVEL };
+            case BASTION:
+                return new EspTarget[] { GOLD, PIGLIN };
+            case FORTRESS:
+                return new EspTarget[] { BLAZE, SPAWNER };
             case BLAZE:
-                return new EspTarget[] { GOLD, SPAWNER, BLAZE };
+                return new EspTarget[] { BLAZE, SPAWNER, GOLD };
             case EYE:
-                return new EspTarget[] { ENDERMAN, PIGLIN, PORTAL_FRAME };
+                return new EspTarget[] { ENDERMAN, PORTAL_FRAME };
             case END:
                 return new EspTarget[] { PORTAL_FRAME, ENDERMAN };
             case DRAGON:

@@ -28,9 +28,9 @@ jobs:
         if: always()
         run: |
           J=$(find ~/.gradle -name '*mapped_official_1.16.1*.jar' | grep -v sources | head -1)
-          for c in net.minecraft.world.biome.Biome net.minecraft.world.biome.BiomeGenerationSettings 'net.minecraft.world.biome.Biome$Category' net.minecraft.util.SharedSeedRandom net.minecraft.world.biome.provider.BiomeProvider net.minecraft.world.biome.provider.OverworldBiomeProvider net.minecraft.world.IWorldReader net.minecraft.world.IBiomeReader net.minecraft.world.storage.IWorldInfo net.minecraft.util.math.ChunkPos net.minecraft.entity.player.PlayerEntity; do
+          for c in net.minecraft.world.server.ServerWorld net.minecraft.world.gen.ChunkGenerator net.minecraft.world.gen.feature.structure.Structure net.minecraft.client.Minecraft net.minecraft.world.World net.minecraft.util.RegistryKey net.minecraftforge.client.event.InputUpdateEvent net.minecraft.util.MovementInput net.minecraft.entity.Entity; do
             echo "=== $c"
-            javap -cp "$J" "$c" 2>&1 | grep -E 'getGenerationSettings|isValidStart|getBiomeCategory|getBiomeCategory|getCategory|OCEAN|RIVER|setLargeFeatureWithSalt|setBaseChunkSeed|getNoiseBiome|getBiome\(|getSpawnPos|sendMessage|getWorldPosition|getMiddleBlock|getXStart|getZStart|getBlockPos|findSpawn|getBiomesWithin|getPlayerSpawn|getSharedSpawnPos' || true
+            javap -cp "$J" "$c" 2>&1 | grep -E 'findNearestMapFeature|NETHER_BRIDGE|BASTION_REMNANT|getSingleplayerServer|gameDirectory|dimension\(\)|location\(\)|getMovementInput|forwardImpulse|leftImpulse|jumping|shiftKeyDown|yRot|getYRot|getViewYRot|getLevel\(' || true
           done
       - uses: actions/upload-artifact@v4
         with:
